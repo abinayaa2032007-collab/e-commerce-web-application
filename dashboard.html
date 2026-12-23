@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | SHOPPRO</title>
+</head>
+<body data-page="dashboard">
+
+    <header class="topbar">
+        <div class="logo">SHOP<span>PRO</span></div>
+        <div class="user-area">
+            <span id="userName">Admin</span>
+            <button class="btn danger" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <a class="active" href="dashboard.html">Dashboard</a>
+            <a href="products.html">Products</a>
+            <a href="orders.html">Orders</a>
+        </aside>
+
+        <main class="main-content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to your e-commerce management system.</p>
+                </div>
+            </div>
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Total Products</span>
+                    <h2 id="totalProducts">0</h2>
+                    <p>Products in inventory</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>Total Orders</span>
+                    <h2 id="totalOrders">0</h2>
+                    <p>Orders received</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>Total Revenue</span>
+                    <h2 id="totalRevenue">₹0.00</h2>
+                    <p>From completed orders</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>Pending Orders</span>
+                    <h2 id="pendingOrders">0</h2>
+                    <p>Orders awaiting completion</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>Low Stock Products</span>
+                    <h2 id="lowStock">0</h2>
+                    <p>Products with quantity below 5</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>Completed Orders</span>
+                    <h2 id="completedOrders">0</h2>
+                    <p>Successfully completed</p>
+                </div>
+
+            </section>
+
+            <section class="panel">
+                <h2>Recent Orders</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Product</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentOrders"></tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Get products from localStorage
+    let products = JSON.parse(
+        localStorage.getItem("shopProducts") || "[]"
+    );
+
+    // Update Total Products
+    document.getElementById("totalProducts").innerText =
+        products.length;
+
+});
+</script>
+</body>
+</html>
+</body>
+</html>

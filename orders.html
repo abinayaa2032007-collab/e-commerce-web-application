@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders | SHOPPRO</title>
+</head>
+<body data-page="orders">
+
+    <header class="topbar">
+        <div class="logo">SHOP<span>PRO</span></div>
+        <div class="user-area">
+            <span id="userName">Admin</span>
+            <button class="btn danger" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="products.html">Products</a>
+            <a class="active" href="orders.html">Orders</a>
+        </aside>
+
+        <main class="main-content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Order Management</h1>
+                    <p>Create and manage customer orders.</p>
+                </div>
+            </div>
+
+            <section class="panel">
+                <h2>Create New Order</h2>
+
+                <form id="orderForm" class="form-grid">
+
+                    <div>
+                        <label>Customer Name</label>
+                        <input type="text" id="customerName"
+                               placeholder="Enter customer name" required>
+                    </div>
+
+                    <div>
+                        <label>Customer Email</label>
+                        <input type="email" id="customerEmail"
+                               placeholder="Enter customer email" required>
+                    </div>
+
+                    <div>
+                        <label>Select Product</label>
+                        <select id="orderProduct" required>
+                            <option value="">Select a product</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Order Quantity</label>
+                        <input type="number" id="orderQuantity"
+                               min="1" step="1"
+                               placeholder="Enter quantity" required>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn primary">
+                            Create Order
+                        </button>
+                    </div>
+
+                </form>
+
+                <p id="orderMessage" class="message"></p>
+            </section>
+
+            <section class="panel">
+                <div class="section-heading">
+                    <h2>All Orders</h2>
+
+                    <select id="orderFilter">
+                        <option value="All">All Orders</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Email</th>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orderTable"></tbody>
+                    </table>
+                </div>
+
+                <p id="orderEmpty" class="empty-message"></p>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Get products added in Products page
+    const products = JSON.parse(
+        localStorage.getItem("shopProducts") || "[]"
+    );
+
+    // Get product dropdown
+    const productDropdown =
+        document.getElementById("orderProduct");
+
+    // Clear old options
+    productDropdown.innerHTML =
+        '<option value="">Select a product</option>';
+
+    // Display available products
+    products.forEach(function(product, index) {
+
+        const option = document.createElement("option");
+
+        option.value = index;
+        option.textContent =
+            product.name + " - ₹" + product.price;
+
+        productDropdown.appendChild(option);
+
+    });
+
+});
+</script>
+</body>
+</html>
+</body>
+</html>

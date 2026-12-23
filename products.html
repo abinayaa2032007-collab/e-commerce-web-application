@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | SHOPPRO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="product-page">
+
+    <header class="topbar">
+        <div class="logo">SHOP<span>PRO</span></div>
+    </header>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="products.html" class="active">Products</a>
+            <a href="orders.html">Orders</a>
+            <a href="login.html">Logout</a>
+        </aside>
+
+        <main class="main-content">
+
+            <div class="page-heading">
+                <h1>Products Management</h1>
+                <p>Manage your store products here.</p>
+            </div>
+
+            <section class="product-form-section">
+
+                <h2>Add New Product</h2>
+
+                <form id="productForm">
+
+                    <label>Product Name</label>
+                    <input type="text" id="productName"
+                        placeholder="Enter product name" required>
+
+                    <label>Description</label>
+                    <textarea id="productDescription"
+                        placeholder="Enter product description"
+                        required></textarea>
+
+                    <label>Price (₹)</label>
+                    <input type="number" id="productPrice"
+                        placeholder="Enter price" min="0.01"
+                        step="0.01" required>
+
+                    <label>Stock Quantity</label>
+                    <input type="number" id="productStock"
+                        placeholder="Enter quantity" min="0" required>
+
+                    <button type="submit" class="add-btn">
+                        Add Product
+                    </button>
+
+                </form>
+
+            </section>
+
+            <section class="all-products">
+                <h2>All Products</h2>
+
+                <div id="productList" class="product-grid">
+                    <p>No products added yet.</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+<script>
+const form = document.getElementById("productForm");
+const productList = document.getElementById("productList");
+
+let products = JSON.parse(
+    localStorage.getItem("shopProducts") || "[]"
+);
+
+function displayProducts() {
+
+    productList.innerHTML = "";
+
+    if (products.length === 0) {
+        productList.innerHTML =
+            "<p>No products added yet.</p>";
+        return;
+    }
+
+    products.forEach((product, index) => {
+
+        const card = document.createElement("div");
+        card.className = "product-card";
+
+        const name = document.createElement("h3");
+        name.textContent = product.name;
+
+        const description = document.createElement("p");
+        description.textContent = product.description;
+
+        const price = document.createElement("h3");
+        price.textContent = "₹" + Number(product.price).toFixed(2);
+
+        const stock = document.createElement("p");
+        stock.textContent = "Stock: " + product.stock;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "delete-btn";
+
+        deleteButton.addEventListener("click", () => {
+            products.splice(index, 1);
+            saveProducts();
+        });
+
+        card.append(name, description, price, stock, deleteButton);
+        productList.appendChild(card);
+    });
+}
+
+function saveProducts() {
+    localStorage.setItem(
+        "shopProducts",
+        JSON.stringify(products)
+    );
+    displayProducts();
+}
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const product = {
+        name: document.getElementById("productName").value.trim(),
+        description: document.getElementById("productDescription").value.trim(),
+        price: document.getElementById("productPrice").value,
+        stock: document.getElementById("productStock").value
+    };
+
+    if (!product.name || !product.description ||
+        Number(product.price) <= 0 ||
+        product.stock === "" || Number(product.stock) < 0) {
+        alert("Please enter valid product details.");
+        return;
+    }
+
+    products.push(product);
+
+    saveProducts();
+
+    form.reset();
+
+    alert("Product added successfully!");
+});
+
+displayProducts();
+</script>
+
+</body>
+</html>
